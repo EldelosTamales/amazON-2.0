@@ -1,97 +1,130 @@
-import { 
-  IonHeader, 
-  IonToolbar, 
-  IonTitle, 
-  IonButtons, 
-  IonButton, 
-  IonIcon, 
-  IonSearchbar, 
-  IonContent, 
-  IonItem, 
-  IonLabel, 
-  IonGrid, 
-  IonRow, 
-  IonCol, 
-  IonCard, 
-  IonCardContent, 
-  IonListHeader, 
-  IonCardHeader, 
-  IonCardTitle, 
-  IonCardSubtitle, 
-  IonPage 
+﻿import React, { useEffect } from 'react';
+import {
+  IonContent,
+  IonHeader,
+  IonPage,
+  IonTitle,
+  IonToolbar,
+  IonButton,
+  IonIcon,
+  IonButtons,
+  IonCard,
+  IonCardContent,
+  IonGrid,
+  IonRow,
+  IonCol
 } from '@ionic/react';
-import { cartOutline, locationOutline } from 'ionicons/icons';
-import './Home.css'; // Importa los estilos que crearemos
+import { settings, cart, person } from 'ionicons/icons';
+import { useHistory } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 
 const Home: React.FC = () => {
+  const history = useHistory();
+  const { isAuthenticated, role } = useAuth();
+
+  useEffect(() => {
+    if (!isAuthenticated) {
+      history.replace('/login');
+    }
+  }, [isAuthenticated, history]);
+
+  if (!isAuthenticated) {
+    return null;
+  }
+
   return (
     <IonPage>
       <IonHeader>
-        {/* 1. BARRA DE BÚSQUEDA (Estilo Amazon) */}
-        {/* Al usar 'primary', se pintará del azul que definimos en variables.scss */}
-        <IonToolbar color="primary">
-          <IonTitle>
-            AmazON
-          </IonTitle>
+        <IonToolbar>
+          <IonTitle>Amazon 2.0</IonTitle>
           <IonButtons slot="end">
-            <IonButton>
-              <IonIcon slot="icon-only" icon={cartOutline}></IonIcon>
+            <IonButton routerLink="/configuracion">
+              <IonIcon icon={settings} />
             </IonButton>
           </IonButtons>
         </IonToolbar>
-
-        <IonToolbar color="primary">
-          <IonSearchbar animated={true} placeholder="Buscar en AmazON..."></IonSearchbar>
-        </IonToolbar>
       </IonHeader>
+      
+      <IonContent fullscreen className="ion-padding">
+        
+        {/* Banner de Bienvenida */}
+        <IonCard color="primary">
+          <IonCardContent style={{ textAlign: 'center', padding: '30px' }}>
+            <h1 style={{ color: 'white', margin: '0' }}>¡Bienvenido!</h1>
+            <p style={{ color: 'white', opacity: '0.8' }}>Tu tienda online de confianza</p>
+          </IonCardContent>
+        </IonCard>
 
-      <IonContent>
-        {/* 2. BARRA DE ENVÍO (Estilo Amazon) */}
-        <IonItem lines="none" className="location-bar">
-          <IonIcon slot="start" icon={locationOutline}></IonIcon>
-          <IonLabel>
-            Enviar a Danie - Villas del Poniente 66123
-          </IonLabel>
-        </IonItem>
-
-        {/* Banner principal */}
-        <img alt="Banner de ofertas" src="https://via.placeholder.com/600x200.png?text=Banner+Principal" />
-
-        {/* 3. GRID DE CATEGORÍAS (Estilo Amazon) */}
-        <IonGrid>
+        {/* Grid de Navegación Principal */}
+        <IonGrid style={{ marginTop: '20px' }}>
           <IonRow>
             <IonCol size="6">
-              <IonCard className="category-card" button={true}>
-                <img alt="Categoría 1" src="https://via.placeholder.com/150.png?text=Electrónica" />
-                <IonCardContent>Electrónica</IonCardContent>
+              <IonCard 
+                style={{ textAlign: 'center', cursor: 'pointer' }}
+                onClick={() => window.location.href = '/productos'}
+              >
+                <IonCardContent style={{ padding: '20px 10px' }}>
+                  <IonIcon 
+                    icon={cart} 
+                    size="large" 
+                    color="primary" 
+                    style={{ marginBottom: '10px' }} 
+                  />
+                  <h3 style={{ margin: '5px 0' }}>Productos</h3>
+                  <p style={{ fontSize: '0.8em', color: '#666' }}>Ver catálogo</p>
+                </IonCardContent>
               </IonCard>
             </IonCol>
+
             <IonCol size="6">
-              <IonCard className="category-card" button={true}>
-                <img alt="Categoría 2" src="https://via.placeholder.com/150.png?text=Moda" />
-                <IonCardContent>Moda</IonCardContent>
-              </IonCard>
+              {role === 'seller' ? (
+                <IonCard
+                  style={{ textAlign: 'center', cursor: 'pointer' }}
+                  onClick={() => history.push('/vendedores/welcome')}
+                >
+                  <IonCardContent style={{ padding: '20px 10px' }}>
+                    <IonIcon
+                      icon={person}
+                      size="large"
+                      color="tertiary"
+                      style={{ marginBottom: '10px' }}
+                    />
+                    <h3 style={{ margin: '5px 0' }}>Vendedor</h3>
+                    <p style={{ fontSize: '0.8em', color: '#666' }}>Acceder al panel</p>
+                  </IonCardContent>
+                </IonCard>
+              ) : (
+                <IonCard 
+                  style={{ textAlign: 'center', cursor: 'pointer' }}
+                  onClick={() => window.location.href = '/configuracion'}
+                >
+                  <IonCardContent style={{ padding: '20px 10px' }}>
+                    <IonIcon 
+                      icon={person} 
+                      size="large" 
+                      color="secondary" 
+                      style={{ marginBottom: '10px' }} 
+                    />
+                    <h3 style={{ margin: '5px 0' }}>Mi Cuenta</h3>
+                    <p style={{ fontSize: '0.8em', color: '#666' }}>Configuración</p>
+                  </IonCardContent>
+                </IonCard>
+              )}
             </IonCol>
           </IonRow>
-          {/* ... (puedes añadir más filas y columnas) ... */}
         </IonGrid>
 
-        {/* 4. LISTA HORIZONTAL (Estilo "Carousel" de Amazon) */}
-        <IonListHeader>
-          <h3>Productos Destacados</h3>
-        </IonListHeader>
-
-        <div className="horizontal-scroll">
-          {/* Usamos map para crear 5 productos de ejemplo */}
-          {[1, 2, 3, 4, 5].map(i => (
-            <IonCard className="product-card" key={i}>
-              <img alt={`Producto ${i}`} src={`https://via.placeholder.com/150.png?text=Producto+${i}`} />
-              <IonCardHeader>
-                <IonCardTitle>$ {100 * i}.00</IonCardTitle>
-                <IonCardSubtitle>Producto {i}</IonCardSubtitle>
-              </IonCardHeader>
-            </IonCard>
-          ))}
+        {/* Botón adicional de configuración */}
+        <div style={{ marginTop: '30px' }}>
+          <IonButton 
+            routerLink="/configuracion" 
+            expand="block" 
+            fill="outline"
+            size="small"
+          >
+            <IonIcon icon={settings} slot="start" />
+            Configuración Completa
+          </IonButton>
         </div>
 
       </IonContent>

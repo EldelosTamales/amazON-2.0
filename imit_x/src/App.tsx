@@ -1,52 +1,53 @@
-import { Redirect, Route } from 'react-router-dom';
+import React from 'react';
 import { IonApp, IonRouterOutlet, setupIonicReact } from '@ionic/react';
 import { IonReactRouter } from '@ionic/react-router';
-import Home from './pages/Home';
+import { Route } from 'react-router-dom';
 
-/* Core CSS required for Ionic components to work properly */
+// Importaciones CSS
 import '@ionic/react/css/core.css';
-
-/* Basic CSS for apps built with Ionic */
 import '@ionic/react/css/normalize.css';
 import '@ionic/react/css/structure.css';
 import '@ionic/react/css/typography.css';
 
-/* Optional CSS utils that can be commented out */
-import '@ionic/react/css/padding.css';
-import '@ionic/react/css/float-elements.css';
-import '@ionic/react/css/text-alignment.css';
-import '@ionic/react/css/text-transformation.css';
-import '@ionic/react/css/flex-utils.css';
-import '@ionic/react/css/display.css';
-
-/**
- * Ionic Dark Mode
- * -----------------------------------------------------
- * For more info, please see:
- * https://ionicframework.com/docs/theming/dark-mode
- */
-
-/* import '@ionic/react/css/palettes/dark.always.css'; */
-/* import '@ionic/react/css/palettes/dark.class.css'; */
-import '@ionic/react/css/palettes/dark.system.css';
-
-/* Theme variables */
-import './theme/variables.css';
+// Importa tus componentes reales
+import Home from './pages/Home';
+import Productos from './pages/productos';
+import Vendedores from './interfaz-vendedores/Vendedores';
+import SellerWelcome from './interfaz-vendedores/SellerWelcome';
+import ProductDetail from './interfaz-productos/ProductDetail';
+import ProductList from './interfaz-productos/ProductList';
+import Carrito from './interfaz-productos/carrito/Carrito';
+import Login from './pages/Login';
+import Register from './pages/Register';
+import Profile from './pages/Profile';
+import OrderHistory from './pages/OrderHistory';
+import Checkout from './pages/Checkout';
+import ConfiguracionCuenta from './pages/ConfiguracionCuenta';
+import { AuthProvider } from './context/AuthContext';
 
 setupIonicReact();
 
 const App: React.FC = () => (
   <IonApp>
-    <IonReactRouter>
-      <IonRouterOutlet>
-        <Route exact path="/home">
-          <Home />
-        </Route>
-        <Route exact path="/">
-          <Redirect to="/home" />
-        </Route>
-      </IonRouterOutlet>
-    </IonReactRouter>
+    <AuthProvider>
+      <IonReactRouter>
+        <IonRouterOutlet>
+          <Route exact path="/" component={Home} />
+          <Route exact path="/login" component={Login} />
+          <Route exact path="/register" component={Register} />
+          <Route exact path="/mi-cuenta" component={Profile} />
+          <Route exact path="/pedidos" component={OrderHistory} />
+          <Route exact path="/productos" component={Productos} />
+          <Route exact path="/vendedores" component={Vendedores} />
+          <Route exact path="/vendedores/welcome" component={SellerWelcome} />
+          <Route exact path="/producto/:id" component={ProductDetail} />
+          <Route exact path="/lista-productos" component={ProductList} />
+          <Route exact path="/carrito" component={Carrito} />
+          <Route exact path="/checkout" component={Checkout} />
+          <Route exact path="/configuracion" component={ConfiguracionCuenta} />
+        </IonRouterOutlet>
+      </IonReactRouter>
+    </AuthProvider>
   </IonApp>
 );
 

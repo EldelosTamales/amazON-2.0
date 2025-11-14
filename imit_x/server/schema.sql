@@ -39,3 +39,29 @@ CREATE TABLE IF NOT EXISTS carts (
   FOREIGN KEY (client_id) REFERENCES clients(id) ON DELETE CASCADE,
   FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE
 );
+
+-- Direcciones de envío/entrega
+CREATE TABLE IF NOT EXISTS addresses (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  client_id INT NULL,
+  nombre VARCHAR(200) NOT NULL,
+  apellido VARCHAR(200) NOT NULL,
+  direccion VARCHAR(500) NOT NULL,
+  direccion2 VARCHAR(500),
+  ciudad VARCHAR(200) NOT NULL,
+  estado VARCHAR(200),
+  pais VARCHAR(200) NOT NULL,
+  codigo_postal VARCHAR(50) NOT NULL,
+  telefono VARCHAR(50),
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (client_id) REFERENCES clients(id) ON DELETE SET NULL
+);
+
+-- Seller products storage for vendor panel (allows non-numeric product ids like P3001)
+CREATE TABLE IF NOT EXISTS seller_products (
+  id VARCHAR(100) PRIMARY KEY,
+  title VARCHAR(255) NOT NULL,
+  price DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+  site_enabled JSON,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
