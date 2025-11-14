@@ -1,0 +1,26 @@
+.form-container {
+  padding: 20px;
+}
+
+.form-card {
+  background-color: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.form-card h2 {
+  color: #232f3e;
+  font-size: 18px;
+  margin: 0 0 20px 0;
+  font-weight: bold;
+}
+
+.submit-button {
+  margin-top: 20px;
+  --background: #FF9900;
+}
+
+.submit-button:hover {
+  --background: #FF8C00;
+}

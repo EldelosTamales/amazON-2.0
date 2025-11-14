@@ -23,6 +23,9 @@ import Profile from './pages/Profile';
 import OrderHistory from './pages/OrderHistory';
 import Checkout from './pages/Checkout';
 import ConfiguracionCuenta from './pages/ConfiguracionCuenta';
+import Crea_cuent from './pages/Crea_cuent';
+import Dat_ven from './pages/Dat_ven';
+import Home_vend from './pages/Home_vend';
 import { AuthProvider } from './context/AuthContext';
 
 setupIonicReact();
@@ -45,6 +48,9 @@ const App: React.FC = () => (
           <Route exact path="/carrito" component={Carrito} />
           <Route exact path="/checkout" component={Checkout} />
           <Route exact path="/configuracion" component={ConfiguracionCuenta} />
+          <Route exact path="/crea-cuent" component={Crea_cuent} />
+          <Route exact path="/dat-ven" component={Dat_ven} />
+          <Route exact path="/home-vend" component={Home_vend} />
         </IonRouterOutlet>
       </IonReactRouter>
     </AuthProvider>
